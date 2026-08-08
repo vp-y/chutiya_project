@@ -1,0 +1,344 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Prasind Hospitality | Venue Listings</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb695",
+                    "outline-variant": "#c7c4d8",
+                    "secondary": "#5f5e5e",
+                    "surface-container-high": "#e8e8e5",
+                    "outline": "#777587",
+                    "on-background": "#1a1c1b",
+                    "surface-bright": "#f9f9f6",
+                    "primary-container": "#4f46e5",
+                    "inverse-surface": "#2f312f",
+                    "inverse-on-surface": "#f1f1ee",
+                    "background": "#f9f9f6",
+                    "tertiary": "#7e3000",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e3e0",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-container": "#636262",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-dim": "#dadad7",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-tint": "#4d44e3",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#e2e3e0",
+                    "on-surface-variant": "#464555",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f9f9f6",
+                    "secondary-container": "#e2dfde",
+                    "primary": "#3525cd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary-container": "#a44100",
+                    "on-surface": "#1a1c1b",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#eeeeeb",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container-low": "#f4f4f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "bento-gap": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-xl": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAF7;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-pill {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-3 rounded-full mt-4 mx-auto w-[90%] max-w-container-max bg-white/70 backdrop-blur-xl border border-white/10 shadow-lg">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">Prasind</div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="services.html">Services</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="about.html">About Us</a>
+<a class="font-label-md text-label-md text-primary font-bold transition-colors" href="venues.html">Gallery</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:scale-105 transition-transform duration-300">
+            Plan a Stay
+        </button>
+</nav>
+<main class="pt-32 pb-24 max-w-container-max mx-auto px-margin-desktop">
+<!-- Back Link & Header -->
+<div class="mb-12">
+<a class="inline-flex items-center gap-2 text-primary font-label-md mb-6 group" href="index.html">
+<span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                Back to Home
+            </a>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline-variant/20 pb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Curated Venues</h1>
+<p class="font-body-lg text-body-lg text-secondary mt-2">Bespoke spaces for extraordinary celebrations and high-impact corporate retreats.</p>
+</div>
+<!-- Filter Pills -->
+<div class="flex flex-wrap gap-3">
+<div class="relative">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors" id="filter-service-btn" onclick="toggleServiceMenu()">
+<span class="material-symbols-outlined text-[18px]">room_service</span>
+<span id="filter-service-label">Service</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="hidden absolute top-full left-0 mt-2 w-72 bg-surface-container-lowest rounded-2xl shadow-xl border border-outline-variant/20 py-2 z-30" id="filter-service-menu">
+<button class="w-full text-left px-5 py-3 hover:bg-surface-container-low font-label-md text-label-md transition-colors" onclick="selectServiceFilter('')">All Services</button>
+<button class="w-full text-left px-5 py-3 hover:bg-surface-container-low font-label-md text-label-md transition-colors" onclick="selectServiceFilter('Hotel & Room Bookings')">Hotel &amp; Room Bookings</button>
+<button class="w-full text-left px-5 py-3 hover:bg-surface-container-low font-label-md text-label-md transition-colors" onclick="selectServiceFilter('Corporate Conference Booking')">Corporate Conference Booking</button>
+<button class="w-full text-left px-5 py-3 hover:bg-surface-container-low font-label-md text-label-md transition-colors" onclick="selectServiceFilter('Corporate Offsites & Picnics')">Corporate Offsites &amp; Picnics</button>
+</div>
+</div>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                        Location
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                        Price
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+                        Capacity
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary-container hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Venue Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-bento-gap" id="venue-grid">
+<div class="col-span-full text-center py-16 text-secondary" id="venue-loading">Loading curated venues...</div>
+</div>
+<!-- Suggest a Venue Card (always last) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-bento-gap mt-bento-gap">
+<div class="bg-surface-container p-6 rounded-[24px] border border-dashed border-outline-variant flex flex-col items-center justify-center text-center opacity-60 md:col-start-1">
+<span class="material-symbols-outlined text-[48px] text-outline mb-4">add_circle</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Suggest a Venue</h3>
+<p class="font-body-md text-body-md text-secondary mt-2 px-8">Know a hidden gem? Share it with our curation team for a chance to be featured.</p>
+<a class="mt-6 px-6 py-2 rounded-full border border-secondary text-secondary font-label-md inline-block" href="contact.html">
+                    Contact Us
+                </a>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface border-t border-outline-variant/10 w-full pt-16 pb-8" style="background-color: rgb(11, 18, 32);">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-white">Prasind</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Cookies</a>
+</div>
+<div class="font-body-md text-body-md opacity-60 text-secondary-fixed-dim">
+                © 2024 Prasind Hospitality. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for the navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-xl', 'scale-[0.98]');
+                nav.classList.remove('mt-4');
+                nav.style.marginTop = '10px';
+            } else {
+                nav.classList.remove('shadow-xl', 'scale-[0.98]');
+                nav.style.marginTop = '16px';
+            }
+        });
+    </script>
+<script>
+        // Fallback so shared data still persists when self-hosted outside the
+        // original prototyping platform (which normally provides window.storage).
+        if (!window.storage) {
+            window.storage = {
+                get: async (key) => {
+                    const value = localStorage.getItem('prasind:' + key);
+                    return value !== null ? { value } : null;
+                },
+                set: async (key, value) => {
+                    localStorage.setItem('prasind:' + key, value);
+                }
+            };
+        }
+
+        const DEFAULT_VENUES = [
+            { id: 'seed-1', name: "The Azure Pavilion", location: "Santorini, Greece", price: "€1,200/day", capacity: "Up to 80 Guests", badge: "PREMIUM", service: "Hotel & Room Bookings", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBGlfit7uaR8j8IrILagCkoEhuJUrdtuQkRiEr2XJ7xJdatnG_fUHfwYPRkA7XGBfvwvk2mNEYOBsknN-kTSVeaOYzqTLduN0cxYaMTahXkxt7fd3zLFDHgWETQ_p8qk3bp9zHzRpZHT-rzdMcprbZbJ2IE1oavcZAE6EEy5V-h-L2RbAOJQz4JYaHsEUArdW1e6t2YlTHJfD-bLzP3drcdMqC6Byu36VmU65OyF9fwiA1R1cNBo7E9" },
+            { id: 'seed-2', name: "Alpine Glasshouse", location: "St. Moritz, Switzerland", price: "€2,400/day", capacity: "Up to 150 Guests", badge: "", service: "Corporate Offsites & Picnics", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB_phKRDOAYQZxV--c4zmNSlsmjLIy01vAqhEZsB9ZKthTDURUzt6pLqWJ-r7xvNbkcsIJmyLMSygxYPeDobzMNzoF7CUb6_dmEsNcwyZn4Rmal5rVWjlaJvHmnUJPczqrDDitTvWP1XK12pSYRWbzadA5Nw7m75yKKA98uGwqyrOwfkWWgDVCjP-lbEH_GXXHlcSacc_ZhcXbpHzeHdZIphQrVvrfVKazw9N534HqbOi36wtI8bMvC" },
+            { id: 'seed-3', name: "Oasis Sanctuary", location: "Marrakech, Morocco", price: "€950/day", capacity: "Up to 40 Guests", badge: "", service: "Hotel & Room Bookings", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAVrJsIQEqrp5JQe4amhEHQVJ8_CEn6cHoKz_YevZm4R3eZR8hOaaRH6NMiOuC0y8IHfD9YH_PlJ7f5BStm0QqA-QiL9TyhQguhOTuTaiHBsXI3-H1IwO--9-pPVpJcKRKFdUW0aeOS3oObJHdt3welsjDJwS-039Jrem-esHdbnpQJWJ9FLoCBkVjSEP_0pgUD08BSqTMW5uCb2nMv8g_-zxyzQlGoqZbiDRbDYWsb-FU8-AOiGlkk" },
+            { id: 'seed-4', name: "Neo-Tokyo Loft", location: "Shibuya, Tokyo", price: "€3,100/day", capacity: "Up to 120 Guests", badge: "", service: "Corporate Conference Booking", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBNFTQ64WZhJ--sQ5zCvTtL7QVgbSQcvWHFMzBHX55R3PhG8LZ3bOJaSyf1JhmIPP27pKvPur2K6KnNsv-zzbqnSTmhgYQFO428lwa0W0KPyOJFPCWOLBcB_eIxR-bczQDd_sDMlKR2qCovHBRIN1a24cqNDgVtKwBCcN7WH-Sxl6cqOJirB9e9WjIRWaBbQ6XTvHSxsm8b8S0mF6F0Cb1WBXWd7wGH3ExVQYZH1bZP4yejqeGH5W09" },
+            { id: 'seed-5', name: "Cote d'Azur Manor", location: "Nice, France", price: "€5,500/day", capacity: "Up to 200 Guests", badge: "", service: "Hotel & Room Bookings", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDD71BIxqFnecNqBoHgnsQZJbcE7zXSBKbw38lKtZeoaAdfj8x9THdo2Z9w5ZZaYNQP-M1hDrQg1ZpSVRH7vRl-DNNhS0JzLX1r2EEwkRIHooqbhcAeYzpsahDBxOPmuYywEXyRIVo2ps6fjoDR0Ky1Re-1XZwBpMRRXsjzwDTLb0qP3jRGc0lkThRqKGouUYtOCcL_lgnZYNTKzGIYQTAHBlc7yh5988aIkLbueLDORoI3791JcCnC" },
+        ];
+
+        let allVenues = [];
+        let currentServiceFilter = '';
+
+        function venueCardHTML(v) {
+            const badge = v.badge ? `<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[12px] font-bold text-primary shadow-sm">${v.badge}</div>` : '';
+            const serviceTag = v.service ? `<span class="bg-primary-fixed text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">${v.service}</span>` : '';
+            return `
+            <div class="bg-surface-container-lowest p-6 rounded-[24px] border border-outline-variant/10 card-hover group">
+                <div class="relative h-64 w-full rounded-[16px] overflow-hidden mb-6 bg-surface-container-high">
+                    <img class="w-full h-full object-cover" src="${v.image}" alt="${v.name}">
+                    ${badge}
+                </div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">${v.name}</h3>
+                        <div class="flex items-center gap-1 text-secondary mt-1">
+                            <span class="material-symbols-outlined text-[18px]">location_on</span>
+                            <span class="font-label-md text-label-md">${v.location}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-8">
+                    ${serviceTag}
+                    <span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">${v.price}</span>
+                    <span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">${v.capacity}</span>
+                </div>
+                <a href="contact.html" class="block text-center w-full py-4 rounded-full border border-primary text-primary font-bold font-label-md group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    View Details
+                </a>
+            </div>`;
+        }
+
+        function renderVenueGrid() {
+            const grid = document.getElementById('venue-grid');
+            const filtered = currentServiceFilter
+                ? allVenues.filter(v => v.service === currentServiceFilter)
+                : allVenues;
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-16 text-secondary">No venues match this service yet.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(venueCardHTML).join('');
+        }
+
+        function toggleServiceMenu() {
+            document.getElementById('filter-service-menu').classList.toggle('hidden');
+        }
+
+        function selectServiceFilter(service) {
+            currentServiceFilter = service;
+            document.getElementById('filter-service-label').innerText = service || 'Service';
+            document.getElementById('filter-service-menu').classList.add('hidden');
+            renderVenueGrid();
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('filter-service-menu');
+            const btn = document.getElementById('filter-service-btn');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        async function loadVenues() {
+            try {
+                let venues;
+                try {
+                    const result = await window.storage.get('venues-data', true);
+                    venues = result ? JSON.parse(result.value) : null;
+                } catch (e) {
+                    venues = null;
+                }
+                if (!venues || venues.length === 0) {
+                    venues = DEFAULT_VENUES;
+                    await window.storage.set('venues-data', JSON.stringify(venues), true);
+                }
+                allVenues = venues;
+                renderVenueGrid();
+            } catch (err) {
+                console.error('Failed to load venues', err);
+                allVenues = DEFAULT_VENUES;
+                renderVenueGrid();
+            }
+        }
+
+        loadVenues();
+    </script>
+
+
+</body></html>

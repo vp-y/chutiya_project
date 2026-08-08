@@ -1,0 +1,278 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Prasind Hospitality | About Us</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb695",
+                    "outline-variant": "#c7c4d8",
+                    "secondary": "#5f5e5e",
+                    "surface-container-high": "#e8e8e5",
+                    "outline": "#777587",
+                    "on-background": "#1a1c1b",
+                    "surface-bright": "#f9f9f6",
+                    "primary-container": "#4f46e5",
+                    "inverse-surface": "#2f312f",
+                    "inverse-on-surface": "#f1f1ee",
+                    "background": "#f9f9f6",
+                    "tertiary": "#7e3000",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e3e0",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-container": "#636262",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-dim": "#dadad7",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-tint": "#4d44e3",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#e2e3e0",
+                    "on-surface-variant": "#464555",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f9f9f6",
+                    "secondary-container": "#e2dfde",
+                    "primary": "#3525cd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary-container": "#a44100",
+                    "on-surface": "#1a1c1b",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#eeeeeb",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container-low": "#f4f4f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "bento-gap": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-xl": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAF7;
+            font-family: 'Inter', sans-serif;
+        }
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(22, 22, 22, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-3 rounded-full mt-4 mx-auto w-[90%] max-w-container-max bg-white/70 backdrop-blur-xl border border-white/10 shadow-lg">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">Prasind</div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="services.html">Services</a>
+<a class="font-label-md text-label-md text-primary font-bold transition-colors" href="about.html">About Us</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="venues.html">Gallery</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:scale-105 transition-transform duration-300">
+            Plan a Stay
+        </button>
+</nav>
+<main class="pt-32 pb-24 max-w-container-max mx-auto px-margin-desktop">
+<!-- Back Link & Header -->
+<div class="mb-16">
+<a class="inline-flex items-center gap-2 text-primary font-label-md mb-6 group" href="index.html">
+<span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                Back to Home
+            </a>
+<header class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg mb-4 text-on-surface">About Prasind Hospitality</h1>
+<p class="font-body-lg text-body-lg text-secondary">Placeholder copy for now — swap this out with your real company story whenever you're ready.</p>
+</header>
+</div>
+<!-- Our Legacy -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-28">
+<div class="space-y-8 order-2 lg:order-1">
+<div class="space-y-6">
+<h2 class="font-display-lg text-headline-lg text-on-surface leading-tight">Our Legacy of Excellence</h2>
+<div class="w-20 h-1 bg-primary/20"></div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed italic border-l-4 border-primary/10 pl-6">
+                Born from a passion for seamless travel and the art of anticipation, Prasind Hospitality curates more than just stays — we design experiences. For over a decade, we have been the silent partner to the world's most discerning travelers and corporate leaders.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Our team of global experts works around the clock to unlock off-market opportunities, from private villas to high-impact boardroom settings. At Prasind, luxury isn't a status — it's the peace of mind that comes from knowing every detail is already taken care of.
+            </p>
+<!-- Founder's Note -->
+<div class="pt-4 flex items-center gap-6">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Founder" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUlbBisoIP992PNggwz1TSftuN3xYJMNNY7feKkT-yZ_9wbSec9R9thmrYG3otd_-mvjTmc-HzeLxLT3eMj71yi9HzUM7RyVSIXLH_qyHBgbgYjd1B5cx3zRLeMThozAfX6sOSVjXhwe_9k1nyM0ImTj6rhyu6eLiScfjW9dXWt5oXud39Di8GGemaUog4Y4dnWaltvsbU8y46o1OH5zPnrukeHahFPNDXBpgUJZxRc1pxrjvebOKl">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">"Every detail matters because every journey is personal."</p>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">— Siddharth Prasanna, Founder</p>
+</div>
+</div>
+</div>
+<div class="relative order-1 lg:order-2">
+<div class="overflow-hidden rounded-[32px] shadow-2xl bg-surface-container">
+<img alt="Excellence" class="w-full h-[420px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNipOUg0y07sGJ6oq3UCoQ6e6RWqm7dl83OwyQi8WlTvjcCqWF2EZc2yglwQ2sIELvHRVV3b0prdNTHB0xDV3xpTcKLfS9SEaVO2eWOQj1hQ3SBHh1PAXHFzFifoA0xr6PhIj3_8q-7MxBFO7ZppgVg8vj5pCKHfNAimopitJlcImrD5IJGplA1R7uFfsYb4QvSM67XUxQNDlA81qpm17OtUv3A4cLcY4CPCne0AOLFqF8HK5bEOK">
+</div>
+</div>
+</section>
+<!-- Our Values -->
+<section class="mb-28">
+<header class="mb-12 max-w-2xl">
+<h2 class="font-display-lg text-headline-lg mb-4 text-on-surface">What We Stand For</h2>
+<p class="font-body-lg text-body-lg text-secondary">Placeholder values — replace with the principles that actually guide your team.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bento-card rounded-[24px] p-8">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Uncompromising Discretion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Placeholder text. Your clients' privacy and preferences are handled with the same care every time, no exceptions.</p>
+</div>
+<div class="bento-card rounded-[24px] p-8">
+<div class="w-14 h-14 rounded-2xl bg-tertiary/5 flex items-center justify-center text-tertiary mb-6">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Meticulous Craft</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Placeholder text. Every booking, from a single room to a full corporate offsite, gets the same attention to detail.</p>
+</div>
+<div class="bento-card rounded-[24px] p-8">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-2xl">public</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Global Reach, Local Warmth</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Placeholder text. A worldwide network of partners, with the personal touch of a small, dedicated team.</p>
+</div>
+</div>
+</section>
+<!-- Leadership Team -->
+<section class="mb-28">
+<header class="mb-12 max-w-2xl">
+<h2 class="font-display-lg text-headline-lg mb-4 text-on-surface">Leadership Team</h2>
+<p class="font-body-lg text-body-lg text-secondary">Placeholder names and roles — swap in your real team bios.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bento-card rounded-[24px] p-8 text-center">
+<div class="w-20 h-20 mx-auto rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-2xl mb-5">SP</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Siddharth Prasanna</h3>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">Founder &amp; CEO</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 leading-relaxed">Placeholder bio. A short line about their background and what they lead at Prasind.</p>
+</div>
+<div class="bento-card rounded-[24px] p-8 text-center">
+<div class="w-20 h-20 mx-auto rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center font-bold text-2xl mb-5">EM</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Elena Marchetti</h3>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">Head of Guest Experience</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 leading-relaxed">Placeholder bio. A short line about their background and what they lead at Prasind.</p>
+</div>
+<div class="bento-card rounded-[24px] p-8 text-center">
+<div class="w-20 h-20 mx-auto rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-2xl mb-5">JO</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">James Okafor</h3>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">Director of Corporate Partnerships</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 leading-relaxed">Placeholder bio. A short line about their background and what they lead at Prasind.</p>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="bento-card rounded-[32px] p-12 text-center">
+<h2 class="font-display-lg text-headline-lg text-on-surface mb-4">Want to work with us?</h2>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl mx-auto mb-8">Placeholder CTA copy. Reach out and our concierge team will get back to you shortly.</p>
+<a class="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-label-md text-label-md font-bold hover:scale-105 transition-transform duration-300" href="contact.html">
+                Contact Us
+                <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface border-t border-outline-variant/10 w-full pt-16 pb-8" style="background-color: rgb(11, 18, 32);">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-white">Prasind</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md hover:text-primary transition-colors opacity-80 hover:opacity-100 text-secondary-fixed-dim" href="#">Cookies</a>
+</div>
+<div class="font-body-md text-body-md opacity-60 text-secondary-fixed-dim">
+                © 2024 Prasind Hospitality. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for the navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-xl', 'scale-[0.98]');
+                nav.classList.remove('mt-4');
+                nav.style.marginTop = '10px';
+            } else {
+                nav.classList.remove('shadow-xl', 'scale-[0.98]');
+                nav.style.marginTop = '16px';
+            }
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Prasind Hospitality - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb695",
+                    "outline-variant": "#c7c4d8",
+                    "secondary": "#5f5e5e",
+                    "surface-container-high": "#e8e8e5",
+                    "outline": "#777587",
+                    "on-background": "#1a1c1b",
+                    "surface-bright": "#f9f9f6",
+                    "primary-container": "#4f46e5",
+                    "inverse-surface": "#2f312f",
+                    "inverse-on-surface": "#f1f1ee",
+                    "background": "#f9f9f6",
+                    "tertiary": "#7e3000",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e3e0",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-container": "#636262",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-dim": "#dadad7",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-tint": "#4d44e3",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#e2e3e0",
+                    "on-surface-variant": "#464555",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f9f9f6",
+                    "secondary-container": "#e2dfde",
+                    "primary": "#3525cd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary-container": "#a44100",
+                    "on-surface": "#1a1c1b",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#eeeeeb",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container-low": "#f4f4f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "bento-gap": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-xl": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAF7;
+            font-family: 'Inter', sans-serif;
+            color: #1a1c1b;
+        }
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(22, 22, 22, 0.05);
+        }
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(22, 22, 22, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: scale(1.005);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data density without clutter */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e3e0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Admin Login Gate -->
+<div class="fixed inset-0 z-[200] flex items-center justify-center p-6" id="admin-login-screen" style="background-color:#f9f9f6;">
+<div class="w-full max-w-md">
+<div class="bento-card rounded-[32px] p-10 space-y-8">
+<div class="text-center space-y-2">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed text-primary mb-2">
+<span class="material-symbols-outlined" style="font-size: 32px;">lock</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Admin Access</h1>
+<p class="font-body-md text-body-md text-secondary">Authorized personnel only</p>
+</div>
+<form class="space-y-6" id="admin-login-form">
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-outline ml-1">Staff ID</label>
+<input id="login-id" class="w-full px-5 py-4 rounded-2xl bg-surface-container border-0 focus:ring-2 focus:ring-primary transition-all font-body-md text-body-md" placeholder="Enter ID" type="text">
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-outline ml-1">Access Token</label>
+<input id="login-token" class="w-full px-5 py-4 rounded-2xl bg-surface-container border-0 focus:ring-2 focus:ring-primary transition-all font-body-md text-body-md" placeholder="••••••••" type="password">
+</div>
+<p class="text-[13px] text-error hidden" id="login-error">Invalid Staff ID or Access Token.</p>
+<button class="w-full bg-primary text-white py-4 rounded-full font-label-md text-label-md font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all" type="submit">Sign In</button>
+</form>
+<p class="text-center font-label-sm text-label-sm text-outline">Demo credentials: <strong>admin</strong> / <strong>prasind2024</strong></p>
+</div>
+</div>
+</div>
+<div id="admin-dashboard" class="hidden flex-col min-h-screen w-full">
+<!-- Top Navigation Shell (Pill Logic) -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-3 rounded-full mt-4 mx-auto w-[90%] max-w-container-max glass-pill shadow-lg">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-bold text-on-surface" href="../index.html">Prasind</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-primary font-bold transition-colors" href="#">Booking Requests</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Venues</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Reviews</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Queries</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant/30">
+<div class="text-right hidden sm:block">
+<p class="font-label-sm text-label-sm text-on-surface font-bold">Admin Suite</p>
+<p class="font-label-sm text-label-sm text-secondary opacity-70">Property Manager</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden ring-2 ring-white">
+<img class="w-full h-full object-cover" data-alt="Close up professional portrait of a hospitality manager in a bright, modern office setting. High-key lighting with soft shadows, clean minimalist background, warm skin tones, and sharp focus. Professional editorial photography style with a light, airy aesthetic consistent with luxury branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9s-kNUXYqgP0EcNKEhM1X6-2BAfF9ZW_raq1CFQ79plBi72m5RxIyzwfe9ZwLDMdFqi_p5Tibd4FTRFaTIKIlzPI1gnQnEYBCFNdxgmqyfmzUMqGMj0kJ15_nbA9VCW8zLk-TaIOh8bc6qk5SmVT3_0-u4KCEoG2bDfPhwdkYd4ur6IxjdhevMduRiZc6_jBpgw1ut7aq-67W2MDay7RehmJvfaSzfJcwVbAmD0LjRVZ5zPMmcIb5">
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-variant transition-colors" onclick="location.reload()" title="Log out"><span class="material-symbols-outlined text-on-surface-variant">logout</span></button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 pb-16 px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Dashboard Header -->
+<header class="mb-12">
+<h1 class="font-display-lg text-display-lg text-on-surface">Booking Requests</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mt-2">Manage incoming stays across your portfolio with real-time status tracking and concierge coordination.</p>
+</header>
+<!-- Bento Grid Layout for Dashboard Features -->
+<div class="grid grid-cols-12 gap-bento-gap">
+<!-- Booking Requests Table Card (Large Span) -->
+<div class="col-span-12 bento-card rounded-[24px] p-8 overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Inquiries</h2>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full border border-outline-variant/50 font-label-md text-label-md hover:bg-surface-container transition-colors">Export CSV</button>
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:scale-105 transition-transform">Filter Results</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/20">
+<th class="pb-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary opacity-60">Contact</th>
+<th class="pb-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary opacity-60">Type / Detail</th>
+<th class="pb-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary opacity-60">When</th>
+<th class="pb-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary opacity-60">Status</th>
+<th class="pb-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary opacity-60">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10" id="activity-tbody">
+<tr><td colspan="5" class="py-10 text-center text-secondary">Loading activity...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Venues Management: Form Card -->
+<div class="col-span-12 lg:col-span-5 bento-card rounded-[24px] p-8 flex flex-col h-full">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Register New Venue</h2>
+<form class="space-y-6 flex-grow" id="venue-form">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Property Name</label>
+<input id="v-name" required="" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all" placeholder="e.g. Sapphire Bay Suites" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Location</label>
+<input id="v-location" required="" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all" placeholder="City, Country" type="text">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Price / day</label>
+<input id="v-price" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all" placeholder="€1,500/day" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Capacity</label>
+<input id="v-capacity" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all" placeholder="Up to 60 Guests" type="text">
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Category</label>
+<select id="v-category" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all appearance-none">
+<option>Villa</option>
+<option>Penthouse</option>
+<option>Boutique Hotel</option>
+<option>Ballroom</option>
+<option>Loft</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Service Type</label>
+<select id="v-service" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all appearance-none">
+<option>Hotel &amp; Room Bookings</option>
+<option>Corporate Conference Booking</option>
+<option>Corporate Offsites &amp; Picnics</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-secondary">Venue Photo</label>
+<input id="v-photo" accept="image/*" class="w-full border-0 border-b border-outline-variant bg-transparent py-2 focus:ring-0 focus:border-primary transition-all text-[13px]" type="file">
+<div class="mt-3 hidden" id="v-photo-preview-wrap">
+<img id="v-photo-preview" class="w-full h-32 object-cover rounded-xl" src="" alt="Preview">
+</div>
+</div>
+<p class="text-[13px] text-error hidden" id="v-form-error"></p>
+<div class="pt-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all" type="submit" id="v-submit-btn">Publish Venue</button>
+</div>
+</form>
+</div>
+<!-- Venues Management: Card List -->
+<div class="col-span-12 lg:col-span-7 space-y-bento-gap">
+<div class="flex items-center justify-between mb-4 px-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Venues</h3>
+<span class="font-label-sm text-label-sm text-secondary" id="venue-count">Loading...</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-bento-gap" id="admin-venue-grid">
+<p class="text-secondary col-span-full text-center py-10">Loading venues...</p>
+</div>
+</div>
+</div>
+<!-- Settings: Single Column Card -->
+<div class="col-span-12 bento-card rounded-[24px] p-8 mt-4">
+<div class="flex flex-col md:flex-row gap-12 items-start">
+<div class="md:w-1/3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Admin Settings</h2>
+<p class="font-body-md text-body-md text-secondary mt-2">Manage global communication preferences and primary contact gateways for the Prasind platform.</p>
+</div>
+<form class="md:w-2/3 w-full" id="settings-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">mail</span>
+<h3 class="font-label-md text-label-md font-bold">Email Gateways</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-1 py-2 border-b border-outline-variant/10">
+<label class="text-[13px] text-secondary" for="s-admin-email">Primary Admin</label>
+<input id="s-admin-email" type="email" class="w-full bg-transparent border-0 rounded px-1 -mx-1 font-label-sm text-label-sm font-medium focus:ring-2 focus:ring-primary transition-all" value="admin@prasind.com">
+</div>
+<div class="space-y-1 py-2 border-b border-outline-variant/10">
+<label class="text-[13px] text-secondary" for="s-support-email">Support Desk</label>
+<input id="s-support-email" type="email" class="w-full bg-transparent border-0 rounded px-1 -mx-1 font-label-sm text-label-sm font-medium focus:ring-2 focus:ring-primary transition-all" value="concierge@prasind.com">
+</div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<h3 class="font-label-md text-label-md font-bold">Direct Channels</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-1 py-2 border-b border-outline-variant/10">
+<label class="text-[13px] text-secondary" for="s-office-phone">Office HQ</label>
+<input id="s-office-phone" type="tel" class="w-full bg-transparent border-0 rounded px-1 -mx-1 font-label-sm text-label-sm font-medium focus:ring-2 focus:ring-primary transition-all" value="+44 (20) 7946 0123">
+</div>
+<div class="space-y-1 py-2 border-b border-outline-variant/10">
+<label class="text-[13px] text-secondary" for="s-emergency-phone">Emergency</label>
+<input id="s-emergency-phone" type="tel" class="w-full bg-transparent border-0 rounded px-1 -mx-1 font-label-sm text-label-sm font-medium focus:ring-2 focus:ring-primary transition-all" value="+44 (20) 7946 0999">
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-6">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md text-label-md font-bold shadow-md hover:brightness-110 active:scale-95 transition-all" type="submit">Save Changes</button>
+<p class="text-[13px] text-primary hidden" id="settings-saved-msg">Saved — now live on the public Contact page.</p>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-16 pb-8 bg-surface border-t border-outline-variant/10" style="background-color: rgb(11, 18, 32); color: rgb(241, 241, 238);">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Prasind</span>
+<p class="font-body-md text-body-md opacity-70 max-w-xs text-center md:text-left text-on-primary-container">Redefining boutique hospitality management with effortless elegance.</p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-4">
+<div class="flex gap-6">
+<a class="font-body-md text-body-md hover:text-primary transition-all text-on-primary-container" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md hover:text-primary transition-all text-on-primary-container" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md hover:text-primary transition-all text-on-primary-container" href="#">Cookies</a>
+</div>
+<p class="font-body-md text-body-md opacity-60 text-on-primary-container">© 2024 Prasind Hospitality. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</div>
+<script>
+        // Fallback so shared data still persists when self-hosted outside the
+        // original prototyping platform (which normally provides window.storage).
+        if (!window.storage) {
+            window.storage = {
+                get: async (key) => {
+                    const value = localStorage.getItem('prasind:' + key);
+                    return value !== null ? { value } : null;
+                },
+                set: async (key, value) => {
+                    localStorage.setItem('prasind:' + key, value);
+                }
+            };
+        }
+
+        // ---- Admin Login Gate ----
+        // NOTE: This is a simple client-side demo gate for prototyping only.
+        // It is not secure and should be replaced with real server-side authentication.
+        const DEMO_STAFF_ID = 'admin';
+        const DEMO_TOKEN = 'prasind2024';
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('login-id').value.trim();
+            const token = document.getElementById('login-token').value.trim();
+            if (id === DEMO_STAFF_ID && token === DEMO_TOKEN) {
+                document.getElementById('admin-login-screen').classList.add('hidden');
+                const dash = document.getElementById('admin-dashboard');
+                dash.classList.remove('hidden');
+                dash.classList.add('flex');
+                initDashboard();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+
+        // Nav tab highlight micro-interaction
+        document.querySelectorAll('#admin-dashboard nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('#admin-dashboard nav a').forEach(l => {
+                    l.classList.remove('text-primary', 'font-bold');
+                    l.classList.add('text-secondary');
+                });
+                link.classList.remove('text-secondary');
+                link.classList.add('text-primary', 'font-bold');
+            });
+        });
+
+        // ---- Data helpers (shared storage = visible to every visitor of this site) ----
+        async function getActivityLog() {
+            try {
+                const result = await window.storage.get('activity-log', true);
+                return result ? JSON.parse(result.value) : [];
+            } catch (e) { return []; }
+        }
+        async function setActivityLog(log) {
+            await window.storage.set('activity-log', JSON.stringify(log), true);
+        }
+        async function getVenues() {
+            try {
+                const result = await window.storage.get('venues-data', true);
+                return result ? JSON.parse(result.value) : [];
+            } catch (e) { return []; }
+        }
+        async function setVenues(venues) {
+            await window.storage.set('venues-data', JSON.stringify(venues), true);
+        }
+
+        const DEFAULT_CONTACT_SETTINGS = {
+            adminEmail: 'admin@prasind.com',
+            supportEmail: 'concierge@prasind.com',
+            officePhone: '+44 (20) 7946 0123',
+            emergencyPhone: '+44 (20) 7946 0999'
+        };
+        async function getContactSettings() {
+            try {
+                const result = await window.storage.get('contact-settings', true);
+                return result ? { ...DEFAULT_CONTACT_SETTINGS, ...JSON.parse(result.value) } : { ...DEFAULT_CONTACT_SETTINGS };
+            } catch (e) { return { ...DEFAULT_CONTACT_SETTINGS }; }
+        }
+        async function setContactSettings(settings) {
+            await window.storage.set('contact-settings', JSON.stringify(settings), true);
+        }
+
+        function timeAgo(iso) {
+            const diffMs = Date.now() - new Date(iso).getTime();
+            const mins = Math.floor(diffMs / 60000);
+            if (mins < 1) return 'just now';
+            if (mins < 60) return `${mins}m ago`;
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return `${hrs}h ago`;
+            const days = Math.floor(hrs / 24);
+            return `${days}d ago`;
+        }
+
+        function initials(name) {
+            return (name || '?').split(' ').filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 2).join('');
+        }
+
+        const STATUS_STYLES = {
+            'New': 'bg-surface-container-highest text-on-surface-variant',
+            'Contacted': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+            'Confirmed': 'bg-primary-fixed text-on-primary-fixed-variant',
+        };
+
+        async function renderActivity() {
+            const tbody = document.getElementById('activity-tbody');
+            const log = await getActivityLog();
+            if (log.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-secondary">No activity yet. Bookings and contact requests from the public site will appear here.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = log.map(item => {
+                const isBooking = item.type === 'booking';
+                const isInquiry = item.type === 'inquiry';
+                const name = isBooking ? (item.destination || 'Booking request') : item.name;
+                const sub = isBooking ? 'Booking request' : [item.email, item.phone].filter(Boolean).join(' · ');
+                let detail;
+                if (isBooking) {
+                    detail = `${item.experienceType || ''} · ${item.dates || 'dates TBD'} · ${item.guests || 1} guests`;
+                } else if (isInquiry) {
+                    detail = `${item.service || 'General inquiry'} · ${item.checkIn || 'dates TBD'} → ${item.checkOut || 'dates TBD'}`;
+                } else {
+                    detail = `${item.service || 'General inquiry'}${item.message ? ' — ' + item.message.slice(0, 60) + (item.message.length > 60 ? '…' : '') : ''}`;
+                }
+                const status = item.status || 'New';
+                const statusClass = STATUS_STYLES[status] || STATUS_STYLES['New'];
+                return `
+                <tr class="group hover:bg-surface-container-low transition-colors" data-id="${item.id}">
+                    <td class="py-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full ${isBooking ? 'bg-primary-fixed text-primary' : 'bg-tertiary-fixed text-tertiary'} flex items-center justify-center font-bold text-xs">${initials(name)}</div>
+                            <div>
+                                <p class="font-label-md text-label-md font-bold text-on-surface">${name || 'Guest'}</p>
+                                <p class="text-[12px] text-secondary">${sub}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-5 font-body-md text-body-md text-on-surface-variant max-w-xs">${detail}</td>
+                    <td class="py-5 font-body-md text-body-md text-on-surface-variant">${timeAgo(item.timestamp)}</td>
+                    <td class="py-5">
+                        <select class="px-3 py-1 rounded-full ${statusClass} text-[12px] font-bold border-0 focus:ring-2 focus:ring-primary" onchange="updateActivityStatus('${item.id}', this.value)">
+                            <option ${status==='New'?'selected':''}>New</option>
+                            <option ${status==='Contacted'?'selected':''}>Contacted</option>
+                            <option ${status==='Confirmed'?'selected':''}>Confirmed</option>
+                        </select>
+                    </td>
+                    <td class="py-5">
+                        <button class="text-error hover:underline font-label-md text-label-md" onclick="deleteActivity('${item.id}')">Remove</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function updateActivityStatus(id, status) {
+            const log = await getActivityLog();
+            const item = log.find(l => l.id === id);
+            if (item) { item.status = status; await setActivityLog(log); }
+        }
+
+        async function deleteActivity(id) {
+            let log = await getActivityLog();
+            log = log.filter(l => l.id !== id);
+            await setActivityLog(log);
+            renderActivity();
+        }
+        window.updateActivityStatus = updateActivityStatus;
+        window.deleteActivity = deleteActivity;
+
+        function venueAdminCardHTML(v) {
+            return `
+            <div class="bento-card rounded-[24px] overflow-hidden flex flex-col group">
+                <div class="h-48 relative overflow-hidden bg-surface-container-high">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="${v.image}" alt="${v.name}">
+                    <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-[10px] font-black uppercase tracking-widest text-primary">${v.category || 'Venue'}</div>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-label-md text-label-md font-bold text-on-surface">${v.name}</h4>
+                    <p class="text-[13px] text-secondary mt-1">${v.location}</p>
+                    ${v.service ? `<p class="text-[12px] text-primary font-bold mt-2">${v.service}</p>` : ''}
+                    <div class="flex items-center justify-between mt-6">
+                        <span class="font-label-sm text-label-sm text-primary font-bold">${v.price || ''}</span>
+                        <button class="w-8 h-8 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-error hover:text-white hover:border-error transition-colors" onclick="deleteVenue('${v.id}')" title="Delete venue">
+                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        async function renderVenues() {
+            const grid = document.getElementById('admin-venue-grid');
+            const venues = await getVenues();
+            document.getElementById('venue-count').innerText = `${venues.length} properties listed`;
+            if (venues.length === 0) {
+                grid.innerHTML = `<p class="text-secondary col-span-full text-center py-10">No venues yet. Add your first property using the form.</p>`;
+                return;
+            }
+            grid.innerHTML = venues.map(venueAdminCardHTML).join('');
+        }
+
+        async function deleteVenue(id) {
+            if (!confirm('Remove this venue from the site?')) return;
+            let venues = await getVenues();
+            venues = venues.filter(v => v.id !== id);
+            await setVenues(venues);
+            renderVenues();
+        }
+        window.deleteVenue = deleteVenue;
+
+        // Compress an uploaded image file into a reasonably small JPEG data URL
+        function compressImage(file, maxWidth = 900, quality = 0.75) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('v-photo').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImage(file);
+            document.getElementById('v-photo-preview').src = dataUrl;
+            document.getElementById('v-photo-preview-wrap').classList.remove('hidden');
+        });
+
+        document.getElementById('venue-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorEl = document.getElementById('v-form-error');
+            errorEl.classList.add('hidden');
+
+            const name = document.getElementById('v-name').value.trim();
+            const location = document.getElementById('v-location').value.trim();
+            const price = document.getElementById('v-price').value.trim();
+            const capacity = document.getElementById('v-capacity').value.trim();
+            const category = document.getElementById('v-category').value;
+            const service = document.getElementById('v-service').value;
+            const photoInput = document.getElementById('v-photo');
+            const previewSrc = document.getElementById('v-photo-preview').src;
+
+            if (!name || !location) {
+                errorEl.innerText = 'Property name and location are required.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('v-submit-btn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Publishing...';
+            btn.disabled = true;
+
+            try {
+                let image = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=75&auto=format&fit=crop';
+                if (photoInput.files[0] && previewSrc && previewSrc.startsWith('data:')) {
+                    image = previewSrc;
+                }
+
+                const venues = await getVenues();
+                const newVenue = {
+                    id: 'venue-' + Date.now(),
+                    name, location, price, capacity, category, service, image,
+                    createdAt: new Date().toISOString()
+                };
+                venues.unshift(newVenue);
+                await setVenues(venues);
+
+                const log = await getActivityLog();
+                log.unshift({
+                    id: 'venue-added-' + Date.now(),
+                    type: 'venue_added',
+                    name: 'Admin',
+                    email: '',
+                    service: `Published new venue: ${name}`,
+                    message: '',
+                    status: 'Confirmed',
+                    timestamp: new Date().toISOString()
+                });
+                await setActivityLog(log.slice(0, 100));
+
+                btn.innerText = 'Published!';
+                btn.classList.replace('bg-primary', 'bg-tertiary');
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-tertiary', 'bg-primary');
+                    btn.disabled = false;
+                }, 1500);
+
+                document.getElementById('venue-form').reset();
+                document.getElementById('v-photo-preview-wrap').classList.add('hidden');
+                renderVenues();
+                renderActivity();
+            } catch (err) {
+                console.error(err);
+                errorEl.innerText = 'Something went wrong publishing this venue. Please try again.';
+                errorEl.classList.remove('hidden');
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        async function renderSettings() {
+            const settings = await getContactSettings();
+            document.getElementById('s-admin-email').value = settings.adminEmail;
+            document.getElementById('s-support-email').value = settings.supportEmail;
+            document.getElementById('s-office-phone').value = settings.officePhone;
+            document.getElementById('s-emergency-phone').value = settings.emergencyPhone;
+        }
+
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const settings = {
+                adminEmail: document.getElementById('s-admin-email').value.trim(),
+                supportEmail: document.getElementById('s-support-email').value.trim(),
+                officePhone: document.getElementById('s-office-phone').value.trim(),
+                emergencyPhone: document.getElementById('s-emergency-phone').value.trim()
+            };
+            await setContactSettings(settings);
+            const msg = document.getElementById('settings-saved-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 2500);
+        });
+
+        function initDashboard() {
+            renderActivity();
+            renderVenues();
+            renderSettings();
+            // Light auto-refresh so newly submitted bookings/contacts show up while admin is browsing
+            setInterval(renderActivity, 15000);
+        }
+    </script>
+
+
+</body></html>

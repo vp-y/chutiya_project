@@ -1,0 +1,616 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Prasind Hospitality | Travel. Stay. Experience More.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb695",
+                        "outline-variant": "#c7c4d8",
+                        "secondary": "#5f5e5e",
+                        "surface-container-high": "#e8e8e5",
+                        "outline": "#777587",
+                        "on-background": "#1a1c1b",
+                        "surface-bright": "#f9f9f6",
+                        "primary-container": "#4f46e5",
+                        "inverse-surface": "#2f312f",
+                        "inverse-on-surface": "#f1f1ee",
+                        "background": "#f9f9f6",
+                        "tertiary": "#7e3000",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e2e3e0",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-container": "#636262",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-dim": "#dadad7",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-tint": "#4d44e3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f9f9f6",
+                        "secondary-container": "#e2dfde",
+                        "primary": "#3525cd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-container": "#a44100",
+                        "on-surface": "#1a1c1b",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container": "#eeeeeb",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-primary-fixed": "#0f0069",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-low": "#f4f4f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "bento-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    },
+                    "keyframes": {
+                        "marquee": {
+                            "0%": { transform: "translateX(0%)" },
+                            "100%": { transform: "translateX(-50%)" }
+                        },
+                        "float": {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-10px)" }
+                        },
+                        "bounce-subtle": {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(5px)" }
+                        }
+                    },
+                    "animation": {
+                        "marquee": "marquee 30s linear infinite",
+                        "float": "float 6s ease-in-out infinite",
+                        "bounce-subtle": "bounce-subtle 2s ease-in-out infinite"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAFAF7;
+            color: #1a1c1b;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(22, 22, 22, 0.05);
+        }
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(22, 22, 22, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(53, 37, 205, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        #booking-modal {
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px) scale(0.98);
+        }
+        .modal-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .asymmetric-mask {
+            clip-path: polygon(0 0, 100% 5%, 95% 100%, 5% 95%);
+        }
+        .masonry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); grid-auto-rows: 200px; gap: 16px; }
+        .masonry-item-tall { grid-row: span 2; }
+        .masonry-item-wide { grid-column: span 2; }
+        .overlap-shift { margin-top: -24px; z-index: 10; }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-white" style="background-color: #FAFAF7; background-image: radial-gradient(at 0% 0%, rgba(77, 68, 227, 0.03) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(126, 48, 0, 0.02) 0px, transparent 50%), url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E&quot;); background-blend-mode: normal, normal, overlay;">
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-3 rounded-full mt-4 mx-auto w-[90%] max-w-container-max bg-white/70 backdrop-blur-xl border border-white/10 shadow-lg" id="nav-shell">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Prasind</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-primary font-bold transition-colors" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="services.html">Services</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="about.html">About Us</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="venues.html">Gallery</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+<button class="px-6 py-2 bg-primary text-white rounded-full font-label-md text-label-md hover:scale-105 transition-transform duration-300" onclick="toggleBooking()">
+        Plan a Stay
+    </button>
+</nav>
+<!-- Hero Section -->
+<main class="relative pt-32 pb-8 px-margin-desktop max-w-container-max mx-auto min-h-screen flex flex-col justify-center">
+<div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none opacity-40">
+<svg class="absolute top-0 left-0 w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path class="text-outline-variant/15" d="M0 100 L100 0" stroke="currentColor" stroke-width="0.05"></path>
+<path class="text-outline-variant/15" d="M0 80 L80 0" stroke="currentColor" stroke-width="0.05"></path>
+<path class="text-outline-variant/15" d="M20 100 L100 20" stroke="currentColor" stroke-width="0.05"></path>
+</svg>
+<div class="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[160px]"></div>
+<div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-tertiary/5 rounded-full blur-[140px]"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center relative">
+<!-- Left Content -->
+<div class="lg:col-span-6 space-y-8 z-10">
+<div class="w-12 h-px bg-primary/30 mb-4"></div>
+<div class="space-y-4">
+<span class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full font-label-sm text-label-sm uppercase tracking-widest animate-fade-in">Premium Hospitality</span>
+<h1 class="font-display-xl text-display-xl tracking-tighter text-on-surface leading-[1.05]">
+                    Travel. Stay.<br>
+<span class="text-primary italic relative">Experience More.
+                        <svg class="absolute -bottom-2 left-0 w-full h-3 text-primary/20" fill="none" viewBox="0 0 300 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 15C50 5 250 5 295 15" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</span>
+</h1>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
+                Curated stays, seamless meetings, and unforgettable offsites designed for the modern professional and the curious traveler.
+            </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-primary text-white rounded-full font-label-md text-label-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20" onclick="toggleBooking()">
+                    Plan Your Experience
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Trust Markers & Partners -->
+<div class="pt-12 space-y-6">
+<div class="flex items-center gap-6">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDnCrMtfuInvYIM7AW18_gPzzz50BIGRPcQNJZDSrn7KcoP4y5NA7mPqQpElZmexsdaM9ObtT4FmzBVZt4uc4oV191LcuQNKgL7SFvGM81q9ZcoBkI083XIUtz8UykZHP489TIPUy_asONHHEkdzwQG-KrljaWK72k2tQ7KHp03cHdudNjwcOrV14aB9_bO-_vwlm7rVhLFvpk-Cryg6pYot558Mc2DxVmItTvm2ivdHG0vQAwKFLOB'); background-size: cover;"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWsuxh7fmXivPFlAycL2kANqYZ01Sj4lzw3F9KqJHe8AsxQ5ILXPeEXbq0Ud97I2JA1cvV30mXv6YvEGr0MVDezQ6qf3G_WHUGYhgw9yX6lypfUWBKjFpDmt-rjlyAhg5Didqcr-Fl401jipBmfLR93VexBgxEaJx1uZoqgd2eKFfTxYessPaNRE5oVNDV9jC7yIbqL4vJSoCyVxrsZYaxqIGhyXm_jm3E2pX52T3r0-BZFV2zwpaX'); background-size: cover;"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPq-5NKrrU0AqYfkjBOD8Nnq3UEO2UWLVXaHcLVpBVkxFNjuXsmAeubNSomlN1lpDQj1RWoeaDVASMJP4dQ3oUNM7TYCnQl5ricmPBziQu2_ABietuANu57yI31idDQZIXwoWfWYOteCKDhNta_--p6OptaMgdxaD2hViZnkrsUq4opfp8jKRsDp1tGOXzBDgXxLN9ajn9L2-Lj9sZJ3ZHky28dAFYaV5DFXrYapHS7ECZ7B-qHgCT'); background-size: cover;"></div>
+</div>
+<div class="text-on-surface-variant text-label-md">
+<span class="font-bold text-on-surface">500+</span> Property Partners Worldwide
+                    </div>
+</div>
+<!-- Partner Ticker -->
+<div class="relative overflow-hidden w-full h-8 flex items-center group">
+<div class="flex whitespace-nowrap animate-marquee group-hover:[animation-play-state:paused]">
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Aman Resorts</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Rosewood Hotels</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Six Senses</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">One&amp;Only</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Belmond</span>
+<!-- Repeated for smooth loop -->
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Aman Resorts</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Rosewood Hotels</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Six Senses</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">One&amp;Only</span>
+<span class="mx-4 text-label-sm font-bold uppercase tracking-widest text-outline/60">Belmond</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-background to-transparent z-10"></div>
+<div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-background to-transparent z-10"></div>
+</div>
+</div>
+</div>
+<!-- Right Collage -->
+<div class="lg:col-span-6 relative h-[650px] mt-12 lg:mt-0 flex items-center justify-center">
+<!-- Floating Text Label -->
+<div class="absolute -left-12 top-1/2 -translate-y-1/2 z-30 hidden xl:block">
+<span class="text-vertical font-label-sm text-label-sm uppercase tracking-[0.3em] text-outline/40 select-none">Latest from the Gallery</span>
+</div>
+<!-- Main Image (Top Right) -->
+<div class="absolute top-10 right-4 w-[75%] h-[420px] rounded-[48px] overflow-hidden bento-card shadow-2xl z-10">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEXs5zGNHcpPc-YZ3biBTnv647OGDkuHcsDosxLNLmeyRGkWni7zDbl-y-Dudk_uRB0dGaYrvqgJqctOGRiLmmnkg1CrDGqIX5jXKwSPB7h3ZLfP6XkCcmGPs6WI-SHhrp98Jr_gk0JgDl1Ertcds99Rdjfj_OTMNUxd-ttzyuzNShkv4nLgqb4mdWHAStcz6qF0DwOYV3JBI5RVfoZaCVdAXU0LVqW8TfhxrQmS5JolbuCpKwNI3C">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent"></div>
+</div>
+<!-- Overlapping Left Image -->
+<div class="absolute top-[280px] left-0 w-[55%] h-[280px] rounded-[40px] overflow-hidden bento-card z-20 border-[6px] border-white/80 shadow-2xl">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLxDlfi91sIFEykb1P9QOg0k4W_KHarZIr_S6Z-yzcs78OH3uF65xCotS0Co-TsJ3D-vfiOMRC2AJCD4NECrLgBtkQ5nInlqRZbu6XHcej2DQ85PfrAzBlzOxjHDMUOoKkqaEuROlIksEEjdv1Bax8j_c_kM-y8azfT7a_JMp_LrpKIUlgyyyuwx9Y8N3dkMD7eBGK2Dhpb-ExD_aIN6Xf6piJSYf7SWQ7A_I5UjOBUmANON7oB3l6">
+</div>
+<!-- Bottom Right Image -->
+<div class="absolute bottom-4 right-16 w-[45%] h-[220px] rounded-[32px] overflow-hidden bento-card z-30 border-[6px] border-white/80 shadow-2xl">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOK9k_JS6bjG8S2UWx3hPA8BtksfQ59PNEpHvMZ8EWIevEDF0x50tS6uQgAoPEnm1dwz4ddcXU7czEP1KIwMFgwFnAYCBS4MV2lsHOvJimnCKFkPxIAp0Y9lJZx9oZ40tybybkAbDw5MD0aF7B1J_kpACmw7cMLxHBUo3AYQxvJGqUUBMqrbx3bOh9AErarw65ib1FkpA71tbdPub67SdihAAmVdN4CEG2qgVwufbJgElSFvBjM-GX">
+</div>
+<!-- Accents -->
+<div class="absolute top-1/4 -right-8 w-32 h-32 bg-primary/20 rounded-full blur-[80px]"></div>
+</div>
+</div>
+<!-- Scroll Down Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce-subtle">
+<span class="text-label-sm font-medium text-outline/60 uppercase tracking-widest">Discover</span>
+<span class="material-symbols-outlined text-primary">keyboard_double_arrow_down</span>
+</div>
+</main>
+<!-- Live Stats Counter Strip -->
+<section class="w-full bg-white border-y border-outline-variant/10 py-6 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-wrap justify-center md:justify-between items-center gap-8">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">
+<span class="font-bold text-primary">1,248</span> Stays booked this month
+            </span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30 hidden md:block"></div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">star_rate</span>
+<span class="font-label-md text-label-md text-on-surface">
+<span class="font-bold text-primary">4.9/5</span> Average experience rating
+            </span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30 hidden md:block"></div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">speed</span>
+<span class="font-label-md text-label-md text-on-surface">
+<span class="font-bold text-primary">2h</span> Response time guarantee
+            </span>
+</div>
+</div>
+</section>
+<!-- Merged Section: Refined Hospitality & Services -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto relative overflow-hidden">
+<header class="mb-16">
+<h2 class="font-display-lg text-display-lg mb-4 text-on-surface max-w-2xl">Refined Hospitality, Tailored Experiences</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">From high-stakes boardrooms to serene getaways, we curate every detail of your journey with meticulous precision and boutique elegance.</p>
+</header>
+<!-- Stats Row (Merged Layout) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-32">
+<div class="p-8 bg-white/40 backdrop-blur-sm rounded-[24px] text-center border border-black/5">
+<div class="font-display-xl text-display-xl text-primary mb-2">12+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Years Active</div>
+</div>
+<div class="p-8 bg-white/40 backdrop-blur-sm rounded-[24px] text-center border border-black/5">
+<div class="font-display-xl text-display-xl text-primary mb-2">450</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Venues Curated</div>
+</div>
+<div class="p-8 bg-white/40 backdrop-blur-sm rounded-[24px] text-center border border-black/5">
+<div class="font-display-xl text-display-xl text-primary mb-2">24</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Cities Covered</div>
+</div>
+<div class="p-8 bg-white/40 backdrop-blur-sm rounded-[24px] text-center border border-black/5">
+<div class="font-display-xl text-display-xl text-primary mb-2">99%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Satisfaction</div>
+</div>
+</div>
+</section>
+<!-- About Us Section -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low/30 -skew-x-12 translate-x-1/2 -z-10"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<!-- Content -->
+<div class="space-y-10 order-2 lg:order-1">
+<div class="space-y-6">
+<h2 class="font-display-lg text-display-lg text-on-surface leading-tight">Our Legacy of Excellence</h2>
+<div class="w-20 h-1 bg-primary/20"></div>
+</div>
+<div class="space-y-8">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed italic border-l-4 border-primary/10 pl-6">
+                    Born from a passion for seamless travel and the art of anticipation, Prasind Hospitality curates more than just stays—we design experiences. For over a decade, we have been the silent partner to the world's most discerning travelers and corporate leaders, ensuring that every journey is perfectly orchestrated and every touchpoint is meticulously handled.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Our team of global experts works around the clock to unlock off-market opportunities, from private villas to high-impact boardroom settings. At Prasind, luxury isn't a status—it's the peace of mind that comes from knowing every detail is already taken care of.
+                </p>
+</div>
+<!-- Founder's Note -->
+<div class="pt-8 flex items-center gap-6">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Founder" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUlbBisoIP992PNggwz1TSftuN3xYJMNNY7feKkT-yZ_9wbSec9R9thmrYG3otd_-mvjTmc-HzeLxLT3eMj71yi9HzUM7RyVSIXLH_qyHBgbgYjd1B5cx3zRLeMThozAfX6sOSVjXhwe_9k1nyM0ImTj6rhyu6eLiScfjW9dXWt5oXud39Di8GGemaUog4Y4dnWaltvsbU8y46o1OH5zPnrukeHahFPNDXBpgUJZxRc1pxrjvebOKl">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">"Every detail matters because every journey is personal."</p>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">— Siddharth Prasanna, Founder</p>
+</div>
+</div>
+</div>
+<!-- Editorial Image -->
+<div class="relative order-1 lg:order-2">
+<div class="asymmetric-mask overflow-hidden rounded-[4rem] shadow-2xl bg-surface-container">
+<img alt="Excellence" class="w-full h-[600px] object-cover scale-105 hover:scale-100 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNipOUg0y07sGJ6oq3UCoQ6e6RWqm7dl83OwyQi8WlTvjcCqWF2EZc2yglwQ2sIELvHRVV3b0prdNTHB0xDV3xpTcKLfS9SEaVO2eWOQj1hQ3SBHh1PAXHFzFifoA0xr6PhIj3_8q-7MxBFO7ZppgVg8vj5pCKHfNAimopitJlcImrD5IJGplA1R7uFfsYb4QvSM67XUxQNDlA81qpm17OtUv3A4cLcY4CPCne0AOLFqF8HK5bEOK">
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -bottom-6 -left-6 w-32 h-32 border-2 border-primary/20 rounded-full -z-10 animate-float"></div>
+<div class="absolute top-1/2 -right-8 -translate-y-1/2">
+<span class="text-vertical font-label-sm text-label-sm uppercase tracking-[0.4em] text-outline/30 select-none">ESTABLISHED MMXIV</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking Widget Overlay -->
+<div class="fixed inset-0 bg-on-background/20 backdrop-blur-sm z-[100] hidden items-center justify-center p-6" id="booking-overlay">
+<div class="modal-hidden glass-panel max-w-2xl w-full rounded-[32px] p-8 shadow-2xl relative overflow-hidden shadow-primary/10" id="booking-modal">
+<!-- Booking Form -->
+<div class="space-y-8" id="booking-form">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Curate Your Experience</h2>
+<p class="text-on-surface-variant">Tell us where and when you'd like to explore.</p>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center transition-colors" onclick="toggleBooking()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- City Search -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-secondary ml-1">Destination</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input id="bk-destination" class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-2xl transition-all font-body-md outline-none" placeholder="Search cities..." type="text">
+</div>
+</div>
+<!-- Service Type -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-secondary ml-1">Experience Type</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">hotel_class</span>
+<select id="bk-type" class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-2xl appearance-none transition-all font-body-md outline-none">
+<option>Curated Stay</option>
+<option>Business Meeting</option>
+<option>Corporate Offsite</option>
+<option>Private Event</option>
+</select>
+</div>
+</div>
+<!-- Dates -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-secondary ml-1">Select Dates</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+<input id="bk-dates" class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-2xl transition-all font-body-md outline-none" placeholder="Check-in - Check-out" type="text">
+</div>
+</div>
+<!-- Members Stepper -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-secondary ml-1">Guests</label>
+<div class="flex items-center justify-between px-4 py-4 bg-surface-container-low rounded-2xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">groups</span>
+<span class="font-body-md" id="guest-count">2 Guests</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white transition-colors" onclick="updateGuests(-1)">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white transition-colors" onclick="updateGuests(1)">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-5 bg-primary text-white rounded-full font-headline-md text-headline-md hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-primary/30" onclick="submitBooking()">
+                    Check Availability
+                </button>
+<p class="text-center text-label-sm text-outline-variant mt-4">No payment required for booking requests</p>
+</div>
+</div>
+<!-- Success State -->
+<div class="hidden flex-col items-center text-center space-y-6 py-12" id="booking-success">
+<div class="w-24 h-24 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Experience Planned!</h2>
+<p class="text-on-surface-variant max-w-sm mt-2">A Prasind concierge will contact you within 2 hours to confirm your curated stay.</p>
+</div>
+<button class="px-8 py-3 border border-primary text-primary rounded-full hover:bg-primary/5 transition-colors font-label-md" onclick="toggleBooking()">
+                Return to Homepage
+            </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full pt-16 pb-8 border-t border-outline-variant/10" style="background-color: #0B1220;">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-2 space-y-6">
+<div class="font-headline-md text-headline-md font-bold text-white tracking-tight">Prasind Hospitality</div>
+<p class="max-w-sm text-outline-variant leading-relaxed">Elevating travel and business gatherings through meticulous curation and effortless digital experiences. Your journey, perfectly orchestrated.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold mb-6 text-white uppercase tracking-widest">Experience</h4>
+<ul class="space-y-4 text-outline-variant">
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Our Properties</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Meeting Suites</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Corporate Offsites</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Membership</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold mb-6 text-white uppercase tracking-widest">Connect</h4>
+<ul class="space-y-4 text-outline-variant">
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Instagram</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">LinkedIn</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-body-md" href="#">Contact Support</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-white/10">
+<p class="text-body-md text-outline-variant/60">© 2024 Prasind Hospitality. All rights reserved.</p>
+<div class="flex gap-8 text-body-md text-outline-variant/60">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Cookies</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Fallback so shared data still persists when self-hosted outside the
+    // original prototyping platform (which normally provides window.storage).
+    if (!window.storage) {
+        window.storage = {
+            get: async (key) => {
+                const value = localStorage.getItem('prasind:' + key);
+                return value !== null ? { value } : null;
+            },
+            set: async (key, value) => {
+                localStorage.setItem('prasind:' + key, value);
+            }
+        };
+    }
+
+    const overlay = document.getElementById('booking-overlay');
+    const modal = document.getElementById('booking-modal');
+    const form = document.getElementById('booking-form');
+    const success = document.getElementById('booking-success');
+    let guestCount = 2;
+
+    function toggleBooking() {
+        if (overlay.classList.contains('hidden')) {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('modal-hidden');
+                modal.classList.add('modal-visible');
+            }, 10);
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+        } else {
+            modal.classList.remove('modal-visible');
+            modal.classList.add('modal-hidden');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }, 300);
+        }
+    }
+
+    function updateGuests(amt) {
+        guestCount = Math.max(1, Math.min(20, guestCount + amt));
+        document.getElementById('guest-count').innerText = `${guestCount} Guests`;
+    }
+
+    async function logActivity(entry) {
+        try {
+            const result = await window.storage.get('activity-log', true);
+            let log = result ? JSON.parse(result.value) : [];
+            log.unshift(entry);
+            if (log.length > 100) log = log.slice(0, 100);
+            await window.storage.set('activity-log', JSON.stringify(log), true);
+        } catch (err) {
+            console.error('Could not log activity', err);
+        }
+    }
+
+    async function submitBooking() {
+        const destination = document.getElementById('bk-destination').value.trim() || 'Not specified';
+        const type = document.getElementById('bk-type').value;
+        const dates = document.getElementById('bk-dates').value.trim() || 'Not specified';
+
+        await logActivity({
+            id: 'booking-' + Date.now(),
+            type: 'booking',
+            destination, experienceType: type, dates,
+            guests: guestCount,
+            status: 'New',
+            timestamp: new Date().toISOString()
+        });
+
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+            success.style.opacity = '0';
+            success.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                success.style.opacity = '1';
+                success.style.transform = 'translateY(0)';
+                success.style.transition = 'all 0.4s ease';
+            }, 50);
+        }, 300);
+    }
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) toggleBooking();
+    });
+
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('nav-shell');
+        if (window.scrollY > 50) {
+            nav.classList.add('shadow-xl', 'bg-white/95');
+            nav.classList.remove('bg-white/70');
+        } else {
+            nav.classList.remove('shadow-xl', 'bg-white/95');
+            nav.classList.add('bg-white/70');
+        }
+    });
+
+    // Micro-interaction for gallery depth (from merged content)
+    document.querySelectorAll('.masonry-grid div').forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            item.style.zIndex = '50';
+        });
+        item.addEventListener('mouseleave', () => {
+            if(!item.classList.contains('overlap-shift')) {
+                item.style.zIndex = 'auto';
+            } else {
+                item.style.zIndex = '10';
+            }
+        });
+    });
+</script>
+
+
+
+
+</body></html>
